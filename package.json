@@ -1,0 +1,11 @@
+{
+  "name": "claude-guard",
+  "version": "1.0.0",
+  "description": "A safety net for Claude Code: blocks destructive commands and secret leaks.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "claude-guard": "guard.mjs" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "repository": "github:bossalone/claude-guard"
+}
