@@ -58,7 +58,7 @@ Save [`guard.mjs`](guard.mjs) to `~/.claude/hooks/guard.mjs`, then add this to `
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Read|Write|Edit|MultiEdit|NotebookEdit",
+        "matcher": "Bash|PowerShell|Read|Write|Edit|MultiEdit|NotebookEdit",
         "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/hooks/guard.mjs\"" }]
       }
     ]
@@ -68,13 +68,23 @@ Save [`guard.mjs`](guard.mjs) to `~/.claude/hooks/guard.mjs`, then add this to `
 
 </details>
 
+### Strict mode
+
+By default Claude Code lets a tool call go ahead if a hook crashes or times out. The guard catches its own errors and asks you, but it cannot catch Node.js being missing or the file being deleted. On Claude Code 2.1.295 or newer you can close that gap:
+
+```bash
+./install.sh --strict
+```
+
+This adds `"onFailure": "block"` to the hook, so a guard that cannot run blocks the call. The trade-off is real: if the guard file goes missing, every shell and file call is blocked until you fix or remove the hook. Running the installer again also updates an older install to cover the PowerShell tool.
+
 ## What it does
 
 Each rule either **blocks** the action outright or makes Claude Code **ask you first**, even if you've turned on auto-approve.
 
 | Rule | Action | Catches |
 |---|---|---|
-| `rm-root`, `rm-home` | Block | `rm -rf /`, `rm -rf ~`, `rm -rf $HOME`, system folders |
+| `rm-root`, `rm-home` | Block | `rm -rf /`, `rm -rf ~`, `rm -rf $HOME`, system folders, and `find / -delete` |
 | `rm-everything` | Ask | `rm -rf .`, `rm -rf *`, `rm -rf ..` |
 | `disk-wipe` | Block | `mkfs`, `dd of=/dev/sda`, `shred`, writing to raw disks |
 | `fork-bomb` | Block | `:(){ :\|:& };:` |
@@ -91,6 +101,12 @@ Each rule either **blocks** the action outright or makes Claude Code **ask you f
 | `pipe-to-shell` | Ask | `curl ... \| sh` |
 | `sql-drop` | Ask | `DROP TABLE`, `DROP DATABASE`, `TRUNCATE TABLE` |
 | `publish`, `power` | Ask | `npm publish`, `shutdown`, `reboot` |
+| `guard-config` | Ask | Anything that would change or remove the guard itself: its rule file, the hook script, Claude Code's `settings.json`, or the whole `.claude` folder |
+| `guard-error` | Ask | The guard could not check a call. It hands the decision to you instead of waving the call through. |
+
+**On Windows too.** Claude Code has a separate PowerShell tool, and the same protections apply there: `Remove-Item -Recurse C:\`, `rd /s`, `Format-Volume`, `Get-Content .env`, `irm ... | iex` and the rest are caught in their PowerShell spellings.
+
+**It protects itself.** A project can switch rules off in `.claude/guard.json`, so an assistant could otherwise write that file and disarm the guard. Any change to the guard's own files asks you first.
 
 It understands quoting, so `echo "never run rm -rf /"` and `grep "cat .env" docs` pass. It looks inside `bash -c "..."`, `eval`, `sudo`, `xargs` and `$(...)`. Safe look-alikes such as `.env.example` and `id_ed25519.pub` are left alone.
 
@@ -112,7 +128,7 @@ This is a seatbelt, and it is honest about that. It matches known dangerous patt
 npm test
 ```
 
-The tests cover more than 100 commands and file paths, including the ones that must keep working. If you find a dangerous command that gets through, or a normal one that gets blocked, please [open an issue](https://github.com/velutinous/claude-guard/issues) with the exact command.
+The tests cover more than 140 commands and file paths, on both Unix shells and PowerShell, including the ones that must keep working. If you find a dangerous command that gets through, or a normal one that gets blocked, please [open an issue](https://github.com/velutinous/claude-guard/issues) with the exact command.
 
 ## License
 
