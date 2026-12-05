@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/bossalone/claude-guard/actions/workflows/test.yml"><img src="https://github.com/bossalone/claude-guard/actions/workflows/test.yml/badge.svg" alt="Tests" /></a>
+  <a href="https://github.com/velutinous/claude-guard/actions/workflows/test.yml"><img src="https://github.com/velutinous/claude-guard/actions/workflows/test.yml/badge.svg" alt="Tests" /></a>
   <img src="https://img.shields.io/badge/dependencies-0-2CB67D" alt="Zero dependencies" />
   <img src="https://img.shields.io/badge/license-MIT-7F5AF0" alt="MIT license" />
-  <a href="https://github.com/bossalone/claude-guard/stargazers"><img src="https://img.shields.io/github/stars/bossalone/claude-guard?color=7F5AF0" alt="Stars" /></a>
+  <a href="https://github.com/velutinous/claude-guard/stargazers"><img src="https://img.shields.io/github/stars/velutinous/claude-guard?color=7F5AF0" alt="Stars" /></a>
 </p>
 
 ---
@@ -35,7 +35,7 @@ Claude Code is fast, and it runs real commands on your real machine. Almost alwa
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bossalone/claude-guard/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/velutinous/claude-guard/main/install.sh | sh
 ```
 
 That copies `guard.mjs` into `~/.claude/hooks/` and adds one entry to `~/.claude/settings.json`. Your existing settings are kept, and a backup is saved next to the file. You need Node.js 18 or newer.
@@ -43,7 +43,7 @@ That copies `guard.mjs` into `~/.claude/hooks/` and adds one entry to `~/.claude
 To protect a single project and share the setup with your team through the repo:
 
 ```bash
-git clone https://github.com/bossalone/claude-guard
+git clone https://github.com/velutinous/claude-guard
 cd your-project
 ../claude-guard/install.sh --project
 ```
@@ -112,7 +112,7 @@ This is a seatbelt, and it is honest about that. It matches known dangerous patt
 npm test
 ```
 
-The tests cover more than 100 commands and file paths, including the ones that must keep working. If you find a dangerous command that gets through, or a normal one that gets blocked, please [open an issue](https://github.com/bossalone/claude-guard/issues) with the exact command.
+The tests cover more than 100 commands and file paths, including the ones that must keep working. If you find a dangerous command that gets through, or a normal one that gets blocked, please [open an issue](https://github.com/velutinous/claude-guard/issues) with the exact command.
 
 ## License
 

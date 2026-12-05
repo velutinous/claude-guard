@@ -4,7 +4,7 @@
 #   ./install.sh --project  for this repo   (./.claude)
 set -eu
 
-RAW="https://raw.githubusercontent.com/bossalone/claude-guard/main/guard.mjs"
+RAW="https://raw.githubusercontent.com/velutinous/claude-guard/main/guard.mjs"
 BASE="$HOME/.claude"
 [ "${1:-}" = "--project" ] && BASE="$(pwd)/.claude"
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * claude-guard: a safety net for Claude Code.
- * https://github.com/bossalone/claude-guard
+ * https://github.com/velutinous/claude-guard
  *
  * A PreToolUse hook that blocks destructive shell commands, keeps secret files
  * from being read, and stops credentials from being written into your code.
